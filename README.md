@@ -196,6 +196,7 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 
 ## Tool Use, MCP, and Runtime Security
 
+- [Soloknuckle](https://github.com/z99wE/soloknuckle) - Tool (author: z99wE). Local CLI and stdio MCP server that scans staged diffs for secrets, blocks destructive shell commands, and runs bounded mutation and flaky-test checks before changes land; exposes machine-readable verdicts to agents. Why it matters: checks that do not depend on the model agreeing with its own output. Covers tool-use approval gates, credential leakage, and mutation-based evaluation. Evidence quality: author-documented, MIT/ISC-licensed source with published npm package and reproducible commands; maturity: early-stage single-maintainer tool. Limitations: the command firewall only sees calls routed through its CLI, MCP tool or hooks; mutation scoring samples changes rather than proving correctness. Last checked 2026-11-30.
 - [NuGuard](https://github.com/NuGuardAI/nuguard) - Open-source toolkit that
   builds an AI-SBOM from agent codebases, then red-teams tool use, MCP
   integrations, and API surfaces for prompt injection and data exfiltration,
