@@ -395,6 +395,12 @@ provide exploitation instructions.
   recomputes each outcome from the bytes the statement carries, so a consumer
   can reject a producer whose own verdict is false. Apache-2.0, Zenodo DOI
   10.5281/zenodo.22758687, last checked 2026-09-15.
+- [BotVow](https://github.com/Santiago1971/botvow) -
+  Open, tamper-evident log of what two bots agreed (who, what, who
+  authorised it, and when), co-signed with Ed25519 and checked using
+  only the public keys, with a CLI and a local MCP server. A chain is
+  JSON, so it can travel as A2A task metadata.
+  MIT code, CC BY 4.0 spec, last checked 2026-12-07.
 
 ## Governance and Assurance
 
