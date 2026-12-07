@@ -400,12 +400,7 @@ provide exploitation instructions.
   authorised it, and when), co-signed with Ed25519 and checked using
   only the public keys, with a CLI and a local MCP server. A chain is
   JSON, so it can travel as A2A task metadata.
-  MIT code, CC BY 4.0 spec, last checked 2026-11-29.
-
-
-
-
-
+  MIT code, CC BY 4.0 spec, last checked 2026-12-07.
 
 ## Governance and Assurance
 
