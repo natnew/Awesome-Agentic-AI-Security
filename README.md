@@ -237,6 +237,7 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
+- [Browser use Permission Layer](https://github.com/49Agents/browser-use-permission-layer) - Open-source runtime approval gate for browser-driving agents: rules settle most steps, and steps that pay, send, delete, upload or accept terms wait for human approval.
   evaluation, observability, inventory, and runtime control.
 
 ## Memory, State, and Context Security
