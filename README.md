@@ -236,6 +236,7 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 - [Speakeasy control plane](https://github.com/speakeasy-api/gram) - MCP gateway
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
+- [Predict-then-Compile](https://github.com/sudheervallandas/predict-then-compile) - Deterministic compiler that applies a versioned YAML policy to a typed risk record of an AI agent action and returns the intervention with the rules that fired; the policy file can be swapped without retraining the perception head. Apache-2.0. Research preprint: [Zenodo](https://doi.org/10.5281/zenodo.24619315).
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
   evaluation, observability, inventory, and runtime control.
 
