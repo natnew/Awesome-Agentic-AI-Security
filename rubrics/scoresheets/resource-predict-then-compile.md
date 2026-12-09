@@ -33,6 +33,6 @@ rater_count: 1
 
 The project separates risk prediction from policy enforcement, so the policy
 file can be changed without retraining the perception head, and each decision
-lists the rules that fired. The v2.2.0 release adds fail-closed strict validation of
-policy files. It is new, has a single
+lists the rules that fired. The v2.2.0 release adds fail-closed validation of
+policy files and risk records. It is new, has a single
 maintainer, and this scoresheet was written by the author.
