@@ -263,7 +263,18 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Coverage: MCP server and agent-skill static scanning across a fixed set of risk categories (source or remote-URL input), AI infrastructure CVE scanning across 140+ components, multi-turn jailbreak evaluation, and an "Agent Scan" mode for auditing agent workflows on platforms such as Dify and Coze.
 - Evidence quality and maturity level: Actively maintained open-source project (Apache-2.0), Docker/CLI/Web UI distribution, adopted as part of the OpenClaw project's official Skill-scanning stack for the ClawHub marketplace as of September 2026. Reported detection scores (e.g. an F1 figure on the maintainer's own SkillTrustBench dataset) are vendor-published and have not been independently reproduced.
 - Last checked: 2026-09-23.
-- Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
+- Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full 
+
+### AgentTaint
+
+- Resource type: Open-source stdio MCP proxy for provenance-aware control of agent tool calls.
+- Producer or publisher: Marouane El Aasri (independent maintainer).
+- Source link: <https://github.com/Marouane2005/AgentTaint>.
+- Relevance to agentic execution security: Sits between an MCP client and an MCP server and decides ALLOW, CONFIRM or BLOCK for each tool call from where its sensitive arguments (recipient, URL, path, command) came from, so a destination that traces back to untrusted content the agent read can be stopped or held for a person.
+- Coverage: MCP tool calls over stdio, provenance labelling (KNOWN, INFERRED, UNKNOWN), Cedar policy decisions, single-use human approvals, decision logs.
+- Evidence quality and maturity level: Early-stage research release, Apache-2.0 licence, single maintainer, 2 GitHub stars as of December 2026, published to PyPI (`agenttaint`, v1.0.2).
+- Last checked: 2026-12-10.
+- Limitations or caveats: The benchmark is synthetic. Reconstruction is a heuristic; heavy paraphrase or values split across messages can evade it. Only stdio is proxied. It is not a prompt-injection classifier.coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
 
 
