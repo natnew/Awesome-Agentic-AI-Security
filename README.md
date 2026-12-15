@@ -236,6 +236,12 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 - [Speakeasy control plane](https://github.com/speakeasy-api/gram) - MCP gateway
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
+- [camelguard](https://github.com/aniketatgithub/camelguard) - Independent
+  implementation of the CaMeL design (arXiv:2503.18813) as a runtime for MCP
+  agents: the tool-call plan is fixed and validated before any tool output is
+  read, values carry provenance, trust, and confidentiality tags, and policy
+  checks gate every dispatch, so untrusted data cannot steer control flow.
+  Early-stage (v0.1.0); the demo extractor is a labelled simulated stand-in.
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
   evaluation, observability, inventory, and runtime control.
 
