@@ -265,7 +265,13 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### camelguard
 
-
-
-
+- Resource type: Open-source capability runtime for tool-using agents (MCP stdio transport included).
+- Producer or publisher: Aniket Kumar Tikariha (independent implementation; not affiliated with the CaMeL paper authors or Google).
+- Source link: <https://github.com/aniketatgithub/camelguard>.
+- Relevance to agentic execution security: Implements the CaMeL design from "Defeating Prompt Injections by Design" (arXiv:2503.18813) as an enforceable runtime rather than a research artefact: the tool-call plan is fixed and validated before any tool output exists, so untrusted data can fill slots but cannot add, remove, or reorder calls.
+- Coverage: Plan-then-execute control flow, provenance/trust/confidentiality capability tags with join semantics, quarantined no-tools extraction of untrusted text against a declared schema, and pre-dispatch policy checks (untrusted recipient asks, secret-class value to an external sink blocks, untrusted value to a shell tool blocks). Undeclared MCP tools default to the most restrictive class.
+- Evidence quality and maturity level: Early-stage. v0.1.0 released 2026-12-15, MIT, standard-library-only Python, 38 deterministic tests and CI across Python 3.10-3.13, including a poisoned-inbox case blocked with zero sends across the MCP process boundary. No independent adoption or real-model benchmark yet; the demo extractor is a labelled simulated stand-in.
+- Last checked: 2026-12-15.
+- Limitations or caveats: The guarantee is narrow by design - control flow and tagged data flow only. It does not claim the plan is wise, the tools are safe, or extracted values are true. No loops in v0.1, no real planner model adapter yet, and it runs at the same privilege level as the agent, so it complements rather than replaces sandboxing.
