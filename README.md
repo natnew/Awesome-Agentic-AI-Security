@@ -287,6 +287,11 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
   agents, sandboxes, and AI coding tools can use, with confirmation prompts and
   a per-signature log. New (v0.1.0) and single-maintainer; forwarding detection
   needs OpenSSH 8.9+ clients. AGPL-3.0.
+- [Agent Card Scanner Core](https://github.com/agentcollusion/agent-card-scanner-core)
+  - Checks A2A Agent Card signatures against caller-selected keys. Unsigned
+  cards can pass the default policy. Use `--require-signature` to require a
+  verified signature. Verification alone cannot establish operator identity
+  or authority to act.
 
 ## Benchmarks and Evaluations
 
