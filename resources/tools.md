@@ -265,7 +265,13 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### agentest
 
-
-
-
+- Resource type: Open-source offline test runner and pytest plugin for agent traces.
+- Producer or publisher: AiEnsured (Dr Srinivas Padmanabhuni).
+- Source link: <https://github.com/srpadmanabhuni/agentest>.
+- Relevance to agentic execution security: Checks recorded OpenTelemetry traces of tool-using agents against deterministic rules, so tool calls outside an allowlist, writes without the required approval, and replies that claim actions the trace does not show can be caught in CI before deployment.
+- Coverage: Tool-call allowlists, approvals before gated actions, prompt-injection cases recorded in traces, reply claims checked against tool results, and MCP tool lists.
+- Evidence quality and maturity level: Public open-source project (Apache-2.0) on GitHub and PyPI, with documentation for each check. It is a young project, first published in October 2026.
+- Last checked: 2026-12-18.
+- Limitations or caveats: It judges only what the recorded trace contains, and a check with no evidence in the trace is reported as not applicable rather than passed. It does not enforce policy at runtime, and it depends on the agent recording the relevant spans.
