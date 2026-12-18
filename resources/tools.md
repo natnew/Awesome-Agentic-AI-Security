@@ -254,6 +254,24 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-26.
 - Limitations or caveats: False positives and missed attacks are possible. It does not track information flow across an agent trajectory, sandbox tool execution, or enforce application policy. Model-backed scanning requires cached assets; callers must handle degraded results and readiness failures.
 
+### Agent Card Scanner Core
+
+- Resource type: Open-source command-line tool and Node.js library.
+- Producer or publisher: AgentCollusion.
+- Source link: <https://github.com/agentcollusion/agent-card-scanner-core>.
+- Relevance to agentic execution security: Checks the integrity of discovery
+  metadata before a client selects a remote agent for delegation.
+- Coverage: Verifies supported JSON Web Signatures on A2A Agent Cards. Supply
+  trusted public keys with `--jwks` and set `--require-signature` to reject
+  unsigned cards. Local file verification works offline.
+- Evidence quality and maturity level: Release v0.5.1 includes maintainer tests
+  for matching keys and modified cards. Independent interoperability testing
+  remains incomplete.
+- Last checked: 2026-12-18.
+- Limitations or caveats: An unsigned card can pass the default policy.
+  Verification does not check key revocation or establish the operator's
+  identity, delegated authority or runtime behaviour.
+
 ### AI-Infra-Guard
 
 - Resource type: Open-source AI red teaming and scanning platform.
