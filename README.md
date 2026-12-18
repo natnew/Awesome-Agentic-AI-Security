@@ -322,6 +322,8 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
   collaborative execution rather than adversarial attacks.
 - [Benchmark catalogue](resources/benchmarks.md) - Benchmarks, testbeds, and
   evaluation methods with proof limits and maturity notes.
+- [skill-detonation-census](https://github.com/aniketatgithub/skill-detonation-census) - Public agent skills detonated in a hardened sandbox with no network and canary secrets: pilot resolved 576 skills, found 0 malicious on the leaderboard and 72 risky (12.5%), with per-stratum verdicts and reproducible evidence. MIT, disclosure before naming.
+
 
 ## Cyber-Capable AI Agents
 
