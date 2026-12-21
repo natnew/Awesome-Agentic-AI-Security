@@ -265,6 +265,28 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### Agent Reliability Analyzer
+
+- Resource type: Open-source static analyser for agent and MCP server source code.
+- Producer or publisher: Trustabl.
+- Source link: <https://github.com/trustabl/agent-reliability-analyzer>.
+- Relevance to agentic execution security: Reads the authority an agent is granted before anything runs. It resolves which tools an agent may call, whether a subagent or skill holds shell access its description does not justify, whether input guardrails are wired, and whether tool parameters are typed, so over-broad grants and missing boundaries are visible in review rather than in a trace.
+- Coverage: Tool definitions, agent declarations, Claude Code subagents, skills, plugin manifests and MCP server registrations across nine agent SDKs and seven languages; rules for tool grants wider than the declared role, agents with shell tools and no input guardrails, untyped tool parameters, missing timeouts and retries, unbounded agent loops, and user-controlled URLs reaching a fetch. Each surface is scored separately. Human, JSON or SARIF 2.1.0 output with CI exit codes, and a local stdio MCP server.
+- Evidence quality and maturity level: Actively maintained open-source project (Apache-2.0, Go), public since May 2026. The repository keeps a coverage matrix that records, per rule batch, what is judged and what is not, including rules where precision has not been measured on public repositories.
+- Last checked: 2026-12-21.
+- Limitations or caveats: Static analysis only. It reads declarations and call shapes, so it cannot observe authority acquired at runtime or behaviour that depends on model output, and a clean scan is not evidence that a running agent is safe. Coverage is uneven across SDKs; Strands Agents is discovered but has no rule pack. Scanning calls no model, but applying the suggested fixes is a separate step that does.
+
+### Trustabl Probe
+
+- Resource type: Open-source sandbox probe and egress policy generator.
+- Producer or publisher: Trustabl.
+- Source link: <https://github.com/trustabl/agent-network-access-probe>.
+- Relevance to agentic execution security: Egress is where a compromised or misdirected tool exfiltrates. The tool derives an allow list from destinations observed in a sandboxed run rather than asking an author to write one, which is the usual reason an agent allow list is wider than the tool needs.
+- Coverage: Sandboxed execution of an agent tool with recording of the destinations reached and denied; generation of a least-privilege OpenShell `network_policies` draft; a static pass for hardcoded credentials and missing timeouts in Python, Go, JavaScript/TypeScript, Ruby and Shell; optional Sigstore keyless attestation of a session. Cloud metadata endpoints and link-local addresses are excluded from the draft unconditionally, and a tool whose code contains a side-effecting call shape is not executed unless explicitly allowed.
+- Evidence quality and maturity level: Open-source (Apache-2.0, Go), public since September 2026, actively developed. No independent evaluation of the generated policies is published.
+- Last checked: 2026-12-21.
+- Limitations or caveats: The draft reflects the paths actually exercised in one run, so a destination reached only on an unexercised path will not appear in it. The draft is unsigned and needs review before use. The tool generates a policy; it does not enforce one, and observation is not authorisation. Sandbox execution requires a runner.
+
 
 
 
