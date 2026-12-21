@@ -236,6 +236,18 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 - [Speakeasy control plane](https://github.com/speakeasy-api/gram) - MCP gateway
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
+- [Agent Reliability Analyzer](https://github.com/trustabl/agent-reliability-analyzer) -
+  Open-source static analyser for agent-SDK and MCP server source. Resolves tool
+  definitions, agent declarations, subagents, skills and plugin manifests across
+  nine agent SDKs and reports tool grants wider than the declared role, missing
+  input guardrails, untyped tool parameters, absent timeouts and retries, and
+  unbounded agent loops, as JSON or SARIF. Static only: it does not observe a
+  running agent, so a clean scan is not evidence of a safe deployment.
+- [Trustabl Probe](https://github.com/trustabl/agent-network-access-probe) -
+  Open-source tool that runs an agent tool in a sandbox, records the network
+  destinations it reaches, and drafts a least-privilege egress policy from that
+  evidence. The draft reflects one observed run and is unsigned; it generates
+  the policy rather than enforcing it.
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
   evaluation, observability, inventory, and runtime control.
 
