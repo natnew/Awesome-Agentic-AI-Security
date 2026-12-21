@@ -265,6 +265,18 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### NextGenCertPrep MCP Permissions & Guardrails Reference
+
+- Resource type: Educational MCP security reference and interactive self-check drill.
+- Producer or publisher: Jie Ying (NextGenCertPrep), independent maintainer and submitting author.
+- Source link: <https://nextgencertprep.com/tools/gh-600-mcp-cheat-sheet/> (paired topic guide: <https://nextgencertprep.com/gh-600/topics/mcp-permissions-oauth/>; MIT checklists and Anki decks: <https://github.com/yingjieapple2026-tech/2027-cert-blueprint-checklists>).
+- Relevance to agentic execution security: Helps engineers distinguish MCP capability boundaries (read-only Resources vs. model-invoked Tools vs. user-selected Prompts), local `stdio` stream hygiene (`stderr` logging), remote Streamable HTTP Origin and OAuth 2.1 audience (`aud`) validation, and repository-enforced approval gates before deploying coding agents.
+- Coverage: Six reference modules and six browser-based scenario checks with option-by-option rationales mapped to the 2025-11-25 Model Context Protocol specification, GitHub branch rulesets and Actions deployment environments, and public GH-600/AB-620 outlines. No registration or login is required.
+- Evidence quality and maturity level: Early independent educational reference published in December 2026 with verified links to primary specifications and vendor documentation (`https://nextgencertprep.com/content-sources/`). Scenario checks are synthetic teaching items drafted with AI assistance and reviewed by the maintainer, not empirical security benchmarks.
+- Last checked: 2026-12-21.
+- Limitations or caveats: A teaching and review resource only, not a runtime gateway, scanner, or production security control. Scenarios test conceptual boundary decisions rather than live exploit mitigation; passing the exercises does not validate production system safety or predict official certification outcomes.
+
+
 
 
 

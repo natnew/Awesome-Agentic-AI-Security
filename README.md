@@ -236,6 +236,11 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 - [Speakeasy control plane](https://github.com/speakeasy-api/gram) - MCP gateway
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
+- [NextGenCertPrep MCP Permissions & Guardrails Reference](https://nextgencertprep.com/tools/gh-600-mcp-cheat-sheet/)
+  - Free, no-login reference sheet and six-question teaching drill covering MCP
+    primitives (Resources, Tools, Prompts), stdio stderr hygiene, Streamable
+    HTTP OAuth 2.1 audience checks, and repository approval gates; an
+    educational study resource, not a runtime control.
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
   evaluation, observability, inventory, and runtime control.
 
