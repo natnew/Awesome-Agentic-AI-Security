@@ -395,6 +395,18 @@ provide exploitation instructions.
   recomputes each outcome from the bytes the statement carries, so a consumer
   can reject a producer whose own verdict is false. Apache-2.0, Zenodo DOI
   10.5281/zenodo.22758687, last checked 2026-09-15.
+- [txguard](https://github.com/aniketatgithub/txguard) - Flight recorder
+  for AI agents: Claude Code style pre/post hooks journal every mutating
+  tool call outside the workspace in a hash-chained record before it
+  happens, and undo restores the before-state byte-identical, refusing
+  with a conflict report if a file changed again since. Deterministic
+  policy checks at the tool boundary cover freeze enforcement,
+  secret-egress and lethal-trifecta blocks, and a shell denylist with
+  spelling-variant normalisation. Stdlib-only Python, no telemetry, MIT.
+  Measured at v0.21.198: 1,451/1,451 shell-corpus attacks blocked,
+  0/1,399 benign controls blocked, 493 tests. Limitation: irreversible
+  external effects (sent email, payments) cannot be undone and are gated
+  with a dry-run diff and approval instead. Last checked 2026-12-21.
 
 ## Governance and Assurance
 
