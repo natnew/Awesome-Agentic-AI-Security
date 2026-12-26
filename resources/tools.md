@@ -265,6 +265,17 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### ToolShield Audit
+
+- Resource type: Security auditing tool for AI agent tools and Model Context Protocol (MCP) servers.
+- Producer or publisher: ToolShield Audit project.
+- Source link: <https://github.com/lazarus426666/toolshield-audit> and <https://app.toolshield-audit.workers.dev>.
+- Relevance to agentic execution security: Supports security review of tools and MCP servers before agents are given access to them.
+- Coverage: Static and live checks for AI agent tools and MCP servers.
+- Evidence quality and maturity level: Public repository and hosted scanner. This entry is based on the project documentation; detection effectiveness and deployment maturity were not assessed.
+- Last checked: 2026-12-26.
+- Limitations or caveats: Findings are limited to the checks run. A clean result does not establish that tool permissions or downstream actions are safe in a particular agent workflow.
+
 
 
 
