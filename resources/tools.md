@@ -269,3 +269,13 @@ Each entry uses the repository metadata format: resource type, producer, source,
 
 
 
+### AIGov Core
+
+- Resource type: Open-source runtime authorisation and signed execution reference (AGPL-3.0).
+- Producer or publisher: AIGovDev.
+- Source link: <https://github.com/AIGovDev/aigov-core>.
+- Relevance to agentic execution security: Separates the proposed tool call from authorisation and execution at a registered tool boundary.
+- Coverage: Deterministic policy evaluation, approval-bound authorisation, signed execution grants, execution receipts and verifiable audit evidence.
+- Evidence quality and maturity level: Early-stage, actively maintained Rust implementation with a [pinned reproducibility snapshot](https://github.com/AIGovDev/aigov-integrations/releases/tag/core-repro-b5c898ec) and a local synthetic reference. Evidence is maintainer-produced; independent adoption and production effectiveness are not established.
+- Last checked: 2026-12-27.
+- Limitations or caveats: The reproduction uses synthetic tools and an independent local effect observer. It does not govern unregistered tools or arbitrary code paths bypassing the boundary, establish distributed exactly-once execution, or substitute receipts for independently observed effects. No production guarantee.
