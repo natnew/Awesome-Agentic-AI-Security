@@ -395,6 +395,11 @@ provide exploitation instructions.
   recomputes each outcome from the bytes the statement carries, so a consumer
   can reject a producer whose own verdict is false. Apache-2.0, Zenodo DOI
   10.5281/zenodo.22758687, last checked 2026-09-15.
+- [ward](https://github.com/whereisdw/ward) - MIT-licensed, read-only Rust CLI
+  that audits local Claude Code and OpenAI Codex CLI session logs and approval
+  rules for secret-file access, credentials sent to the model (printed as
+  `[masked]`), destructive commands, and network-reaching commands, with zero
+  network calls or telemetry.
 
 ## Governance and Assurance
 
