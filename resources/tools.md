@@ -265,7 +265,13 @@ Each entry uses the repository metadata format: resource type, producer, source,
 - Last checked: 2026-09-23.
 - Limitations or caveats: Static and infra-level scanning does not evaluate runtime tool-call authority, memory, or credential flows once an agent is executing; pair with runtime controls for full coverage. Benchmark numbers come from a dataset curated by the same team that built the scanner, so treat them as a vendor-reported signal rather than independent evidence.
 
+### Litmiq Agent & MCP Security Scan
 
-
-
-
+- Resource type: Open-source static analysis CLI and GitHub Action for MCP server and AI agent repositories.
+- Producer or publisher: Litmiq.
+- Source link: <https://github.com/litmiq/mcp-security-scanner>.
+- Relevance to agentic execution security: Gives developers a pre-connection review of public MCP server and AI agent repositories, surfacing pattern-based signals such as command execution surfaces, prompt injection and tool-input risks, secret exposure, and SSRF or network access risks.
+- Coverage: Static checks over public repository files, a 0-100 score, an A+ to F grade, severity counts, findings with file paths, SARIF output, and a CI gate that fails when the score drops below a threshold.
+- Evidence quality and maturity level: Early-stage MIT-licensed project with public source, documentation, and releases. The hosted Litmiq service also publishes a Security Index of scanned public repositories.
+- Last checked: 2026-12-25.
+- Limitations or caveats: Findings are pattern-based review signals, not proof of exploitability, and the grades are not a certification. Static analysis cannot observe runtime behavior, so results should be combined with code review, least-privilege tool design, sandboxing, and runtime monitoring.
