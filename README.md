@@ -236,6 +236,13 @@ fuller model is in [Defence Architecture](docs/04-defence-architecture.md).
 - [Speakeasy control plane](https://github.com/speakeasy-api/gram) - MCP gateway
   for identity-based tool permissions and tool-call audit logs; governs traffic
   routed through it rather than isolating the agent execution environment.
+- [ZAL (ZeroLog Agent Language)](https://github.com/ZerologCH/zal) - Early-stage
+  (`v0.5.0`) statically typed agent orchestration language and runtime (BSL 1.1
+  source-available; converts to Apache 2.0 after four years) enforcing declared
+  capabilities, effect tracking, sealed `Secret<T>` leak prevention, nested
+  execution/memory budgets, and append-only JSONL `JournalStore`
+  checkpoint/resume. Does not replace external sandbox/OS isolation or
+  prompt-injection filtering.
 - [Tools catalogue](resources/tools.md) - Defensive tools for red teaming,
   evaluation, observability, inventory, and runtime control.
 
