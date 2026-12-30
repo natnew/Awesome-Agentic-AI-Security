@@ -395,6 +395,7 @@ provide exploitation instructions.
   recomputes each outcome from the bytes the statement carries, so a consumer
   can reject a producer whose own verdict is false. Apache-2.0, Zenodo DOI
   10.5281/zenodo.22758687, last checked 2026-09-15.
+- [NeoMundi n8n mission comparison](https://github.com/neomundi-io/n8n-nodes-neomundi/blob/f6fb7e6b9d3621b271d114a2583435dce0dba342/examples/02_mission_passes.json) - Worked example using recorded inputs to match workflow steps across two runs. A reported token count identifies what changed in the record; independent attestation of the underlying action requires separate evidence.
 
 ## Governance and Assurance
 
